@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlantDetect - AI-Powered Plant Disease Detection</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="nav-container">
+          <a href="#" class="logo">
+            <i class="fas fa-leaf"></i>
+            PlantDetect
+          </a>
+          <ul class="nav-menu">
+            <li><a href="#" class="nav-link">Home</a></li>
+            <li><a href="#demo" class="nav-link">Demo</a></li>
+            <li><a href="#training" class="nav-link">Training</a></li>
+            <li><a href="#comparison" class="nav-link">Comparison</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+          </ul>
+          <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>
+              AI-Powered <span class="highlight">Plant Disease</span> Detection
+            </h1>
+            <p>
+              Using advanced MobileNetV2 with Dual Attention mechanism to
+              identify and classify plant diseases with 94% accuracy based on
+              research paper implementation.
+            </p>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number">94%</span>
+                <span class="stat-label">SEN Accuracy</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Plant Species</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">27</span>
+                <span class="stat-label">Diseases</span>
+              </div>
+            </div>
+            <div class="hero-buttons">
+              <a href="#demo" class="btn btn-primary">
+                <i class="fas fa-play-circle"></i>
+                Try Demo
+              </a>
+              <a href="#training" class="btn btn-secondary">
+                <i class="fas fa-chart-line"></i>
+                View Training
+              </a>
+            </div>
+          </div>
+          <div class="cnn-visualization">
+            <div class="layer input-layer">
+              <div class="layer-title">Input</div>
+              <div class="layer-size">224×224×3</div>
+            </div>
+            <div class="layer preprocessing-layer">
+              <div class="layer-title">OSTU + Bayes</div>
+              <div class="layer-size">Leaf Extraction</div>
+            </div>
+            <div class="layer conv-layer">
+              <div class="layer-title">Gabor Filters</div>
+              <div class="layer-size">Multi-scale Features</div>
+            </div>
+            <div class="layer attention-layer">
+              <div class="layer-title">Dual Attention</div>
+              <div class="layer-size">CBAM Module</div>
+            </div>
+            <div class="layer output-layer">
+              <div class="layer-title">Classification</div>
+              <div class="layer-size">61 classes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-leaves">
+        <div class="leaf-1"><i class="fas fa-leaf"></i></div>
+        <div class="leaf-2"><i class="fas fa-leaf"></i></div>
+        <div class="leaf-3"><i class="fas fa-leaf"></i></div>
+        <div class="leaf-4"><i class="fas fa-leaf"></i></div>
+        <div class="leaf-5"><i class="fas fa-leaf"></i></div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <h2>Try Our Research Model</h2>
+          <p>
+            Upload a plant image to detect potential diseases using the research
+            paper architecture
+          </p>
+        </div>
+
+        <div class="demo-container">
+          <div class="upload-area">
+            <div class="model-selection">
+              <h4><i class="fas fa-cog"></i> Model Configuration</h4>
+
+              <div class="plant-selection">
+                <label>Plant Type:</label>
+                <div class="plant-buttons">
+                  <button class="plant-btn active" data-plant="tomato">
+                    Tomato
+                  </button>
+                  <button class="plant-btn" data-plant="potato">Potato</button>
+                </div>
+              </div>
+
+              <div class="architecture-selection">
+                <label>Model Architecture:</label>
+                <select class="model-dropdown" id="modelSelect">
+                  <option value="cnn">CNN Baseline</option>
+                  <option value="resnet">ResNet50</option>
+                  <option value="efficientnet">EfficientNet</option>
+                  <option value="mobilenetv2_attention" selected>
+                    MobileNetV2 + Dual Attention (Research)
+                  </option>
+                </select>
+
+                <div class="architecture-info">
+                  <h5>
+                    <i class="fas fa-info-circle"></i> Architecture Details
+                  </h5>
+                  <div class="architecture-details">
+                    <div class="detail-item">
+                      <span class="detail-label">Parameters:</span>
+                      <span id="paramCount">4.2M</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Accuracy:</span>
+                      <span id="accuracy">94.70%</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Inference Time:</span>
+                      <span id="inferenceTime">~255ms</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Best For:</span>
+                      <span id="modelDescription"
+                        >OSTU + Gabor + Dual Attention + MobileNetV2</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Architecture Type Selection -->
+                <div
+                  class="architecture-type-selection"
+                  style="margin-top: 1rem"
+                >
+                  <label>Research Paper Architectures:</label>
+                  <select id="typeSelect">
+                    <option value="">Select Type</option>
+                    <option value="Traditional">Traditional Methods</option>
+                    <option value="Deep Learning">
+                      Deep Learning Baselines
+                    </option>
+                    <option value="Proposed Architecture">
+                      Proposed Architecture
+                    </option>
+                  </select>
+
+                  <select
+                    id="subtypeSelect"
+                    disabled
+                    style="margin-top: 0.5rem; width: 100%"
+                  >
+                    <option value="">Select Subtype</option>
+                  </select>
+
+                  <div
+                    id="architectureInfo"
+                    style="
+                      display: none;
+                      margin-top: 1rem;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <h5>Selected Architecture Details</h5>
+                    <div class="detail-item">
+                      <span class="detail-label">Parameters:</span>
+                      <span id="archParamCount">-</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Accuracy:</span>
+                      <span id="archAccuracy">-</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Inference Time:</span>
+                      <span id="archInferenceTime">-</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Best For:</span>
+                      <span id="archBestFor">-</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="processing-steps">
+              <div class="step">
+                <div class="step-icon">
+                  <i class="fas fa-upload"></i>
+                </div>
+                <div class="step-label">Upload</div>
+              </div>
+              <div class="step">
+                <div class="step-icon">
+                  <i class="fas fa-crop-alt"></i>
+                </div>
+                <div class="step-label">OSTU Segmentation</div>
+              </div>
+              <div class="step">
+                <div class="step-icon">
+                  <i class="fas fa-wave-square"></i>
+                </div>
+                <div class="step-label">Gabor Features</div>
+              </div>
+              <div class="step">
+                <div class="step-icon">
+                  <i class="fas fa-eye"></i>
+                </div>
+                <div class="step-label">Dual Attention</div>
+              </div>
+              <div class="step">
+                <div class="step-icon">
+                  <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="step-label">Results</div>
+              </div>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h3>Upload Plant Image</h3>
+              <p>Drag & drop or click to browse</p>
+              <p class="file-requirements">
+                Supports: JPG, PNG, JPEG (Max: 5MB)
+              </p>
+            </div>
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              style="display: none"
+            />
+
+            <div class="sample-images">
+              <h4>Try sample images:</h4>
+              <div class="samples">
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e8f5e8'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='0.3em' font-family='Arial' font-size='12' fill='%23666'%3EHealthy%3C/text%3E%3C/svg%3E"
+                  alt="Healthy Tomato"
+                  class="sample-img"
+                  onclick="loadSampleImage('healthy_tomato')"
+                />
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe8e8'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='0.3em' font-family='Arial' font-size='12' fill='%23666'%3EEarly Blight%3C/text%3E%3C/svg%3E"
+                  alt="Early Blight Tomato"
+                  class="sample-img"
+                  onclick="loadSampleImage('blight_tomato')"
+                />
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23fff3e8'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='0.3em' font-family='Arial' font-size='12' fill='%23666'%3ELeaf Mold%3C/text%3E%3C/svg%3E"
+                  alt="Leaf Mold Tomato"
+                  class="sample-img"
+                  onclick="loadSampleImage('mold_tomato')"
+                />
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e8f0ff'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='0.3em' font-family='Arial' font-size='12' fill='%23666'%3ESpider Mites%3C/text%3E%3C/svg%3E"
+                  alt="Spider Mites Tomato"
+                  class="sample-img"
+                  onclick="loadSampleImage('mites_tomato')"
+                />
+              </div>
+            </div>
+
+            <div class="settings-panel">
+              <h4><i class="fas fa-sliders-h"></i> Settings</h4>
+              <div class="setting-item">
+                <label
+                  >Confidence Threshold:
+                  <span id="thresholdValue">0.7</span></label
+                >
+                <div class="slider-container">
+                  <input
+                    type="range"
+                    min="0.1"
+                    max="1"
+                    step="0.1"
+                    value="0.7"
+                    class="slider"
+                    id="confidenceThreshold"
+                  />
+                  <span class="slider-value" id="thresholdDisplay">70%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prediction-area">
+            <div class="image-preview" id="imagePreview">
+              <div class="preview-placeholder">
+                <i class="fas fa-image"></i>
+                <p>Image preview will appear here</p>
+              </div>
+            </div>
+
+            <div class="visualization-tabs">
+              <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="preprocessing">
+                  Preprocessing
+                </button>
+                <button class="tab-btn" data-tab="features">
+                  Gabor Features
+                </button>
+                <button class="tab-btn" data-tab="attention">
+                  Attention Maps
+                </button>
+              </div>
+              <div class="tab-content active" id="tab-preprocessing">
+                <div class="visualization-grid">
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-crop-alt"></i>
+                    </div>
+                    <div class="vis-label">OSTU + Bayes Segmentation</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="vis-label">Leaf Extraction</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-adjust"></i>
+                    </div>
+                    <div class="vis-label">Background Removal</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-expand"></i>
+                    </div>
+                    <div class="vis-label">Image Enhancement</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-content" id="tab-features">
+                <div class="visualization-grid">
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-wave-square"></i>
+                    </div>
+                    <div class="vis-label">Multi-scale Gabor</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="vis-label">Multi-orientation</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-filter"></i>
+                    </div>
+                    <div class="vis-label">Texture Features</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="vis-label">Feature Fusion</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-content" id="tab-attention">
+                <div class="visualization-grid">
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="vis-label">Channel Attention</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="vis-label">Spatial Attention</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-arrows-alt"></i>
+                    </div>
+                    <div class="vis-label">Dual Attention</div>
+                  </div>
+                  <div class="vis-item">
+                    <div class="vis-image">
+                      <i class="fas fa-search"></i>
+                    </div>
+                    <div class="vis-label">Focus Regions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prediction-results" id="predictionResults">
+              <h4><i class="fas fa-diagnoses"></i> Prediction Results</h4>
+              <div class="results-placeholder">
+                <i class="fas fa-brain"></i>
+                <p>Upload an image to see predictions</p>
+              </div>
+            </div>
+
+            <div class="disease-info" id="diseaseInfo" style="display: none">
+              <h5><i class="fas fa-info-circle"></i> Disease Information</h5>
+              <div id="diseaseDetails"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Section -->
+    <section class="training-section" id="training">
+      <div class="container">
+        <div class="section-header">
+          <h2>Model Training Progress</h2>
+          <p>
+            Track the performance of our models during training and validation
+            based on research paper results
+          </p>
+        </div>
+
+        <div class="training-controls">
+          <button class="btn btn-secondary active" id="showAllModels">
+            All Models
+          </button>
+          <button class="btn btn-secondary" id="showMobileNet">
+            MobileNetV2 + Attention
+          </button>
+          <button class="btn btn-secondary" id="showCNN">CNN Baseline</button>
+          <button class="btn btn-secondary" id="showResNet">ResNet50</button>
+          <button class="btn btn-secondary" id="showEfficientNet">
+            EfficientNet
+          </button>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3><i class="fas fa-chart-line"></i> Model Training Progress</h3>
+            <p>Training Accuracy vs Validation Accuracy across 20 epochs</p>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="trainingProgressChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>
+              <i class="fas fa-balance-scale"></i> Validation Loss Comparison
+            </h3>
+            <p>Performance across different model architectures</p>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="lossComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>
+              <i class="fas fa-tachometer-alt"></i> MobileNetV2 + Attention
+              Training Progress
+            </h3>
+            <p>Detailed training metrics for our proposed architecture</p>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="mobileNetTrainingChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2>Model Performance Comparison</h2>
+          <p>
+            See how different architectures perform on plant disease detection
+            based on research paper results
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="radar-chart-container">
+            <div class="chart-header">
+              <h3><i class="fas fa-chart-radar"></i> Model Capability Radar</h3>
+              <p>Comprehensive model comparison across multiple metrics</p>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="capabilityRadarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="performance-bars">
+            <div class="chart-header">
+              <h3>
+                <i class="fas fa-chart-bar"></i> Model Accuracy Comparison
+              </h3>
+              <p>Final validation accuracy after training</p>
+            </div>
+            <div class="performance-bar">
+              <div class="model-name">MobileNetV2 + Attention</div>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 94.7%"></div>
+              </div>
+              <div class="score">94.7%</div>
+            </div>
+            <div class="performance-bar">
+              <div class="model-name">CNN Baseline</div>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 81.98%"></div>
+              </div>
+              <div class="score">82.0%</div>
+            </div>
+            <div class="performance-bar">
+              <div class="model-name">ResNet50</div>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 30.2%"></div>
+              </div>
+              <div class="score">30.2%</div>
+            </div>
+            <div class="performance-bar">
+              <div class="model-name">EfficientNet</div>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 17.67%"></div>
+              </div>
+              <div class="score">17.7%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-table-container">
+          <div class="chart-header">
+            <h3><i class="fas fa-table"></i> Performance Metrics Comparison</h3>
+            <p>
+              Detailed metrics for all tested model architectures from research
+              paper
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Accuracy</th>
+                  <th>SEN Score</th>
+                  <th>SPE Score</th>
+                  <th>Training Time (s)</th>
+                  <th>Parameters (M)</th>
+                  <th>Inference Time (ms)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MobileNetV2 + Dual Attention</td>
+                  <td>94.7%</td>
+                  <td>0.94</td>
+                  <td>0.08</td>
+                  <td>2320</td>
+                  <td>4.2</td>
+                  <td>255</td>
+                </tr>
+                <tr>
+                  <td>CNN Baseline</td>
+                  <td>81.98%</td>
+                  <td>0.82</td>
+                  <td>0.15</td>
+                  <td>5938</td>
+                  <td>2.1</td>
+                  <td>88</td>
+                </tr>
+                <tr>
+                  <td>ResNet50</td>
+                  <td>30.2%</td>
+                  <td>0.30</td>
+                  <td>0.20</td>
+                  <td>2038</td>
+                  <td>25.6</td>
+                  <td>693</td>
+                </tr>
+                <tr>
+                  <td>EfficientNet</td>
+                  <td>17.67%</td>
+                  <td>0.18</td>
+                  <td>0.12</td>
+                  <td>1318</td>
+                  <td>5.3</td>
+                  <td>342</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo">
+              <i class="fas fa-leaf"></i>
+              PlantDetect
+            </div>
+            <p>
+              An AI-powered platform for detecting and classifying plant
+              diseases using advanced MobileNetV2 with Dual Attention mechanism.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#demo">Demo</a></li>
+              <li><a href="#training">Training</a></li>
+              <li><a href="#comparison">Comparison</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Architectures</h4>
+            <ul>
+              <li><a href="#">MobileNetV2 + Attention</a></li>
+              <li><a href="#">CNN Baseline</a></li>
+              <li><a href="#">ResNet50</a></li>
+              <li><a href="#">EfficientNet</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Research</h4>
+            <div class="contact-info">
+              <p><i class="fas fa-book"></i> Based on Research Paper</p>
+              <p>
+                <i class="fas fa-university"></i> Plant Disease Classification
+              </p>
+              <p><i class="fas fa-database"></i> Plant Village Dataset</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2023 PlantDetect. Implementation of "A Plant Disease
+            Classification Algorithm Based on Attention MobileNet V2". All
+            rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="static/js/plantDiseaseClassifier.js"></script>
+    <script src="static/js/script.js"></script>
+  </body>
+</html>
