@@ -1,0 +1,14 @@
+# Ignore large ML files
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.csv
+
+# Ignore folders
+datasets/
+models/
+training/
+
+# Ignore env / secrets
+.env
